@@ -12,6 +12,7 @@ Check out `studio` [here.](https://brandonfglx.github.io/studio)
 
 ## Features
 
+- Java Arrays & Loops: a guided diagnostic, topic-focused practice, explanations, and a one-week retest saved locally in the browser
 - Essay: a simple interface to write an essay - can be timed, have a PDF reference, be simple (text only) or complex (Markdown + LATeX), or a combination of them
 - Code: a simple interface to write code - can be timed, have a PDF reference, or a combination of them
 - Multi: a simple interface to quiz yourself using multiple choice questions - import questions and answers using JSON

@@ -103,6 +103,20 @@
 		</aside>
 
 		<main class="min-w-0 flex-1 space-y-8 px-0 font-mono">
+			<section class="rounded-2xl bg-secondary-light p-5 dark:bg-secondary-dark">
+				<p class="text-sm tracking-wide uppercase opacity-70">New guided practice</p>
+				<h2 class="mt-1 text-2xl font-semibold">Java arrays &amp; loops</h2>
+				<p class="mt-2 max-w-3xl">
+					Trace code, review common mistakes, and get a short follow-up check after a week. Your
+					progress stays in this browser.
+				</p>
+				<a
+					href={resolve('/java')}
+					class="mt-4 inline-flex rounded-full bg-accent px-5 py-2 font-semibold text-general-light transition-colors hover:bg-accent-hover dark:bg-accent-dark dark:text-general-dark dark:hover:bg-accent-dark-hover"
+				>
+					Start Java practice
+				</a>
+			</section>
 			<StudioRow title="Your Common Studios" items={common} />
 			<StudioRow
 				title="Your Favorite Studios"
