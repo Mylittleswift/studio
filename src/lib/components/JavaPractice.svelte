@@ -210,11 +210,11 @@
 
 <section class="mx-auto w-full max-w-4xl space-y-4 px-4 pb-8 font-mono">
 	<header class="rounded-2xl bg-secondary-light p-5 dark:bg-secondary-dark">
-		<p class="text-sm tracking-wide uppercase opacity-70">Java foundations</p>
-		<h1 class="mt-1 text-2xl font-bold">Arrays &amp; loops: learn from your mistakes</h1>
+		<p class="text-sm tracking-wide uppercase opacity-70">Guided practice &amp; exam prep</p>
+		<h1 class="mt-1 text-2xl font-bold">Computer Programming Java</h1>
 		<p class="mt-2">
-			Practice tracing Java code, spot common mistakes, and come back for a short review after a
-			week. Your progress stays in this browser.
+			Practice tracing Java arrays and loops, review common mistakes, and return for a short
+			follow-up check after a week. Your progress stays in this browser.
 		</p>
 	</header>
 

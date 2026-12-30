@@ -103,19 +103,30 @@
 		</aside>
 
 		<main class="min-w-0 flex-1 space-y-8 px-0 font-mono">
-			<section class="rounded-2xl bg-secondary-light p-5 dark:bg-secondary-dark">
-				<p class="text-sm tracking-wide uppercase opacity-70">New guided practice</p>
-				<h2 class="mt-1 text-2xl font-semibold">Java arrays &amp; loops</h2>
-				<p class="mt-2 max-w-3xl">
-					Trace code, review common mistakes, and get a short follow-up check after a week. Your
-					progress stays in this browser.
-				</p>
-				<a
-					href={resolve('/java')}
-					class="mt-4 inline-flex rounded-full bg-accent px-5 py-2 font-semibold text-general-light transition-colors hover:bg-accent-hover dark:bg-accent-dark dark:text-general-dark dark:hover:bg-accent-dark-hover"
-				>
-					Start Java practice
-				</a>
+			<section class="space-y-3">
+				<h2 class="text-xl font-semibold">Guided Practice</h2>
+				<div class="-mx-1 flex snap-x snap-mandatory gap-3 overflow-x-auto px-1 pb-2">
+					<a
+						href={resolve('/java')}
+						class="flex min-h-64 w-72 max-w-full shrink-0 snap-start flex-col rounded-2xl bg-secondary-light p-2 font-mono transition-colors hover:bg-tertiary-light lg:min-h-72 dark:bg-secondary-dark dark:hover:bg-tertiary-dark"
+					>
+						<div class="flex flex-1 flex-col p-2">
+							<p class="text-sm tracking-wide uppercase opacity-70">
+								Course practice &amp; exam prep
+							</p>
+							<h3 class="mt-2 text-2xl font-semibold">Computer Programming Java</h3>
+							<p class="mt-2 flex-1 text-sm">
+								Build confidence tracing arrays and loops with focused questions, explanations, and
+								a follow-up review.
+							</p>
+							<span
+								class="mt-4 inline-flex self-start rounded-full bg-accent px-4 py-2 font-semibold text-general-light dark:bg-accent-dark dark:text-general-dark"
+							>
+								Start practice
+							</span>
+						</div>
+					</a>
+				</div>
 			</section>
 			<StudioRow title="Your Common Studios" items={common} />
 			<StudioRow
