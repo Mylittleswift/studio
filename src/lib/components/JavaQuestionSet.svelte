@@ -11,7 +11,7 @@
 	}: {
 		title: string;
 		description: string;
-		questions: JavaPracticeQuestion[];
+		questions: Omit<JavaPracticeQuestion, 'topic'>[];
 		answers: number[];
 		onAnswer: (index: number, answer: number) => void;
 		onSubmit: () => void;

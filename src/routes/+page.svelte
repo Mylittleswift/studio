@@ -126,6 +126,26 @@
 							</span>
 						</div>
 					</a>
+					<a
+						href={resolve('/ap-java')}
+						class="flex min-h-64 w-72 max-w-full shrink-0 snap-start flex-col rounded-2xl bg-secondary-light p-2 font-mono transition-colors hover:bg-tertiary-light lg:min-h-72 dark:bg-secondary-dark dark:hover:bg-tertiary-dark"
+					>
+						<div class="flex flex-1 flex-col p-2">
+							<p class="text-sm tracking-wide uppercase opacity-70">
+								Advanced practice &amp; exam prep
+							</p>
+							<h3 class="mt-2 text-2xl font-semibold">AP Computer Science A</h3>
+							<p class="mt-2 flex-1 text-sm">
+								Tackle AP-level Java questions on classes, strings, ArrayLists, and two-dimensional
+								arrays.
+							</p>
+							<span
+								class="mt-4 inline-flex self-start rounded-full bg-accent px-4 py-2 font-semibold text-general-light dark:bg-accent-dark dark:text-general-dark"
+							>
+								Start AP practice
+							</span>
+						</div>
+					</a>
 				</div>
 			</section>
 			<StudioRow title="Your Common Studios" items={common} />

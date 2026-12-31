@@ -1,7 +1,8 @@
 <script lang="ts">
 	import type { JavaPracticeQuestion } from '#lib/model/javaPractice.ts';
 
-	let { question, selected }: { question: JavaPracticeQuestion; selected: number } = $props();
+	let { question, selected }: { question: Omit<JavaPracticeQuestion, 'topic'>; selected: number } =
+		$props();
 </script>
 
 <article class="space-y-3 rounded-2xl bg-secondary-light p-5 dark:bg-secondary-dark">

@@ -23,6 +23,7 @@
 		| 'review'
 		| 'practice'
 		| 'practice-results'
+		| 'extra-results'
 		| 'waiting'
 		| 'retest'
 		| 'complete';
@@ -36,6 +37,7 @@
 	let practiceAnswers = $state<number[]>(emptyAnswers(3));
 	let retestAnswers = $state<number[]>(emptyAnswers(RETEST_QUESTIONS.length));
 	let selectedTopic = $state<JavaTopic>('loop-bounds');
+	let extraPractice = $state(false);
 	let now = $state(Date.now());
 	let saveError = $state(false);
 
@@ -150,13 +152,20 @@
 	}
 
 	function startPractice() {
-		saveProgress({ ...progress, focusTopic: selectedTopic });
+		if (!extraPractice) {
+			saveProgress({ ...progress, focusTopic: selectedTopic });
+		}
 		practiceAnswers = emptyAnswers(3);
 		stage = 'practice';
 	}
 
 	function submitPractice() {
 		if (practiceAnswers.some((answer) => answer < 0)) {
+			return;
+		}
+
+		if (extraPractice) {
+			stage = 'extra-results';
 			return;
 		}
 
@@ -169,7 +178,16 @@
 		stage = 'practice-results';
 	}
 
+	function startExtraPractice() {
+		extraPractice = true;
+		stage = 'review';
+	}
+
 	function continueToRetest() {
+		if (extraPractice) {
+			extraPractice = false;
+			selectedTopic = progress.focusTopic;
+		}
 		stage = Date.now() >= dueAt ? 'retest' : 'waiting';
 	}
 
@@ -196,6 +214,7 @@
 		diagnosticAnswers = emptyAnswers(DIAGNOSTIC_QUESTIONS.length);
 		practiceAnswers = emptyAnswers(3);
 		retestAnswers = emptyAnswers(RETEST_QUESTIONS.length);
+		extraPractice = false;
 		saveError = false;
 		stage = 'intro';
 	}
@@ -255,8 +274,14 @@
 	{:else if stage === 'review'}
 		<div class="space-y-4">
 			<div class="rounded-2xl bg-secondary-light p-5 dark:bg-secondary-dark">
-				<h2 class="text-xl font-semibold">Your diagnostic: {diagnosticScore} / 6</h2>
-				<p class="mt-1">Review each explanation, then choose what you want to practice.</p>
+				<h2 class="text-xl font-semibold">
+					{extraPractice ? 'Keep practicing' : `Your diagnostic: ${diagnosticScore} / 6`}
+				</h2>
+				<p class="mt-1">
+					{extraPractice
+						? 'Choose any topic for another short practice set. Your scheduled retest and saved results will stay the same.'
+						: 'Review each explanation, then choose what you want to practice.'}
+				</p>
 			</div>
 
 			{#each DIAGNOSTIC_QUESTIONS as question, index (index)}
@@ -299,15 +324,19 @@
 			onAnswer={(index: number, answer: number) => selectAnswer('practice', index, answer)}
 			onSubmit={submitPractice}
 		/>
-	{:else if stage === 'practice-results'}
+	{:else if stage === 'practice-results' || stage === 'extra-results'}
 		<div class="space-y-4">
 			<div class="rounded-2xl bg-secondary-light p-5 dark:bg-secondary-dark">
 				<h2 class="text-xl font-semibold">
-					Practice complete: {practiceAnswers.filter(
+					{stage === 'extra-results' ? 'Extra practice complete' : 'Practice complete'}: {practiceAnswers.filter(
 						(answer, index) => answer === PRACTICE_QUESTIONS[selectedTopic][index].answer
 					).length} / 3
 				</h2>
-				<p class="mt-1">Review the explanations. Your short retest will be ready in one week.</p>
+				<p class="mt-1">
+					Review the explanations. {stage === 'extra-results'
+						? 'Your original retest schedule is unchanged.'
+						: 'Your short retest will be ready in one week.'}
+				</p>
 			</div>
 			{#each PRACTICE_QUESTIONS[selectedTopic] as question, index (index)}
 				<JavaAnswerReview {question} selected={practiceAnswers[index]} />
@@ -317,7 +346,7 @@
 				class="rounded-full bg-accent px-5 py-2 font-semibold text-general-light hover:bg-accent-hover dark:bg-accent-dark dark:text-general-dark dark:hover:bg-accent-dark-hover"
 				onclick={continueToRetest}
 			>
-				Save and see review schedule
+				{stage === 'extra-results' ? 'Back to retest schedule' : 'Save and see review schedule'}
 			</button>
 		</div>
 	{:else if stage === 'waiting'}
@@ -331,6 +360,13 @@
 			<p class="text-sm opacity-75">
 				This reminder is stored on this device, not sent as a notification.
 			</p>
+			<button
+				type="button"
+				class="rounded-full bg-tertiary-light px-5 py-2 font-semibold hover:bg-tertiary-dark/60 dark:bg-tertiary-dark dark:hover:bg-tertiary-light/20"
+				onclick={startExtraPractice}
+			>
+				Practice another topic now
+			</button>
 			{#if now >= dueAt}
 				<button
 					type="button"
